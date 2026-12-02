@@ -106,3 +106,45 @@ These rules should feel familiar from C/C++:
 - A pointer’s add and sub methods must only be used to produce new pointers within the same variable or heap allocation, or one byte past the end. Going outside the bounds of the allocation is undefined behavior.
 - if you do pointer arithmetic by converting a pointer to an integer, doing arithmetic on the integer, and then converting it back to a pointer, the result must point into the same allocation.
   - If it doesn’t, dereferencing it is undefined behavior.
+
+
+Example: RefWithFlag
+===
+
+```rust
+pub struct RefWithFlag<'a, T> {
+    ptr_and_bit: *const T,
+    behaves_like: PhantomData<&'a T>, // occupies no space
+}
+impl<'a, T: 'a> RefWithFlag<'a, T> {
+    pub fn new(ptr: &'a T, flag: bool) -> Self {
+        const {
+            assert!(align_of::<T>().is_multiple_of(2));
+        }
+        let ptr = ptr as *const T;
+        RefWithFlag {
+            ptr_and_bit: ptr.map_addr(|addr| addr | flag as usize),
+            behaves_like: PhantomData,
+        }
+    }
+    pub fn get_ref(&self) -> &'a T {
+        let ptr = self.ptr_and_bit.map_addr(|addr| addr & !1);
+        // SAFETY: We have just recreated the original `ptr` from the constructor.
+        // Now we will reborrow the original reference. We know the value is still
+        // there, since the original reference had lifetime 'a, and borrows
+        // prevent moves and drops. (We know 'a hasn't expired; Rust ensures that
+        // no lifetime in scope is ever expired. It's an error to call this
+        // method on `self` after the 'a in its type expires.)
+        unsafe { &*ptr }
+    }
+    pub fn get_flag(&self) -> bool {
+        self.ptr_and_bit.addr() & 1 != 0
+    }
+}
+```
+
+Null Pointers
+===
+`std::ptr::null<T>` to get a null pointer.
+
+

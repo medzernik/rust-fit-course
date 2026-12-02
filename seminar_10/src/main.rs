@@ -1,5 +1,13 @@
+#![allow(unused)]
+use std::mem::MaybeUninit;
+
 fn main() {
     println!("Hello, world!");
+
+    // unsafe { ub_pointer() };
+    // unsafe {
+    //     very_trustworthy(&23);
+    // }
 }
 
 // fn very_trustworthy(shared: &i32) {
@@ -10,3 +18,17 @@ fn main() {
 //         *mutable = 20;
 //     }
 // }
+
+// fn main() {
+//     unsafe { *(0 as *const u8) };
+//     unsafe { *(1 as *const u8) };
+//     unsafe {
+//         *(2 as *const u8);
+//         let x = 5;
+//     };
+// }
+
+unsafe fn ub_pointer() {
+    let x = MaybeUninit::<u8>::uninit();
+    let valid: u8 = unsafe { x.assume_init() };
+}
