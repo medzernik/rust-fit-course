@@ -8,10 +8,14 @@ options:
 News
 ===
 
+<!-- incremental_lists: true -->
 - Rust hotfix 1.100.1
 - Advent of Code!!!
--
-
+- Some questions:
+  - What did you learn?
+  - What did you like the most?
+  - What did you like the least?
+  - What should the exam and classifications look like?
 
 Unsafe
 ===
