@@ -1,0 +1,11 @@
+[package]
+name = "ffi_reverse"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "rustadd"
+crate-type = ["staticlib"]
+# crate-type = ["cdylib"] // dynamic lib
+
+[dependencies]

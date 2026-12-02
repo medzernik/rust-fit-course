@@ -11,6 +11,7 @@ members = [
     "seminar_08",
     "seminar_09",
     "seminar_10",
+    "seminar_10_reverse_ffi",
 ]
 
 [workspace.package]
