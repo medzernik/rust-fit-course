@@ -1,0 +1,3 @@
+[submodule "seminar_10/snappy"]
+	path = seminar_10/snappy
+	url = https://github.com/google/snappy.git

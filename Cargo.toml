@@ -9,7 +9,8 @@ members = [
     "seminar_06",
     "seminar_07",
     "seminar_08",
-    "seminar_09", "seminar_10",
+    "seminar_09",
+    "seminar_10",
 ]
 
 [workspace.package]

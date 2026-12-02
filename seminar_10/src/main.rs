@@ -1,8 +1,15 @@
 #![allow(unused)]
 use std::mem::MaybeUninit;
+use seminar_10::{Point, add_points, snappy_max_compressed_length};
 
 fn main() {
-    println!("Hello, world!");
+    let a = Point { x: 4.2, y: 2.3 };
+    let b = Point { x: 3.5, y: 5.4 };
+    let c = add_points(&a, &b);
+    println!("Result: {c:#?}");
+
+    let x = unsafe { snappy_max_compressed_length(128) };
+    println!("max compressed length of a 128 byte buffer: {x}");
 
     // unsafe { ub_pointer() };
     // unsafe {
