@@ -151,4 +151,32 @@ Null Pointers
 ===
 `std::ptr::null<T>` to get a null pointer.
 
+FFI
+===
+Foreign Function Interface
+- is easy(-ish),
+- can go both ways
+  - use (compiled artifacts from) <XYZ> code in Rust
+  - use (compiled artifacts from) Rust code in <XYZ>
+  - <XYZ> can be any lang, although most often it is C
+- `unsafe` as we can't guarantee what is on the "other side".
 
+Build scripts
+===
+Scripts in Rust code that run _after_ dependencies are built and _before_ the project is built.
+
+- Run on the dev machine (`std` available even when we target `no_std`).
+- Used for:
+  - compiling your FFI code
+  - linking to already compiled code
+  - changing how the `rustc` runs
+  - changing how the linker runs
+  - codegen (e.g. codegen from OpenAPI, AsyncAPI, protobuf)
+- `cargo` sets a bunch of ENV vars we can use in the build script (path to `Cargo.toml`, path to output dir)
+
+Resources on FFI and build scritps
+===
+- https://doc.rust-lang.org/nomicon/ffi.html
+- https://docs.rust-embedded.org/book/interoperability/index.html
+- https://doc.rust-lang.org/cargo/reference/build-scripts.html
+- https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-build-scripts
